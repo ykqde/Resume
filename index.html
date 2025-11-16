@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人作品展示 - 颜楷清</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #13131a, #1f1f2e, #2a2a3b);
+        color: #fff;
+      }
+
+      .header {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        background: #333;
+        object-fit: cover;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+      }
+
+      .subtitle {
+        margin-top: 10px;
+        font-size: 15px;
+        color: #ccc;
+      }
+
+      .section {
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      .skills {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 15px;
+        padding: 0 20px;
+      }
+
+      .tag {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 0 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(8px);
+        border-radius: 14px;
+        padding: 24px;
+        width: 45%;
+        max-width: 480px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        transform: translateY(20px);
+        transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+      }
+      .card.show {
+        animation: float 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-6px);
+        }
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      }
+
+      .card h2 {
+        margin: 10px 0 6px 0;
+        text-align: center;
+        font-size: 20px;
+      }
+
+      .card p {
+        color: #ccc;
+        font-size: 14px;
+        line-height: 1.6;
+        text-align: left;
+      }
+
+      video {
+        width: 100%;
+        margin-top: 12px;
+        border-radius: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .card {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <script>
+    const cards = document.querySelectorAll(".card");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    cards.forEach((c) => observer.observe(c));
+  </script>
+
+  <body>
+    <!-- 个人信息区 -->
+    <div class="header">
+      <img src="./src/avatar.png" class="avatar" alt="Avatar" />
+      <h1>颜楷清</h1>
+      <p class="subtitle">
+        前端开发工程师 ｜ 4年经验 ｜ 熟悉
+        Vue、Uniapp、大屏可视化、监控集成、AI能力接入
+      </p>
+    </div>
+
+    <!-- 技能标签 -->
+    <div class="section">
+      <h2>技能 Skills</h2>
+      <div class="skills">
+        <span class="tag">HTML / CSS / JS</span>
+        <span class="tag">Vue2 / Vue3</span>
+        <span class="tag">Uniapp</span>
+        <span class="tag">ECharts</span>
+        <span class="tag">WebSocket</span>
+        <span class="tag">Ant Design</span>
+        <span class="tag">Element UI</span>
+        <span class="tag">WordPress 建站</span>
+        <span class="tag">Java 基础</span>
+        <span class="tag">小程序开发</span>
+      </div>
+    </div>
+
+    <!-- 视频作品区 -->
+    <div class="section">
+      <h2>作品展示 Videos</h2>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <h2>生活缴费小程序</h2>
+        <p>
+          负责物业缴费、停车缴费、房产绑定、微信支付、余额支付、缴费凭证生成等核心功能开发，实现完整线上缴费闭环。
+        </p>
+        <video controls src="./src/xcx.mp4"></video>
+      </div>
+
+      <div class="card">
+        <h2>武汉理工 110 接警系统</h2>
+        <p>
+          接入AI语音转写、监控摄像头、警情流转、录音管理、数据看板，是面向校园安全的综合应急系统。
+        </p>
+        <video controls src="./src/WeChat.mp4"></video>
+      </div>
+    </div>
+
+    <!-- 项目卡片区 -->
+    <div class="section">
+      <h2>项目经历 Projects</h2>
+    </div>
+
+    <div class="container">
+      <div class="card">
+        <h2>桥梁突发危险报警系统</h2>
+        <p>
+          项目职责：<br />
+          1.桥梁路况与设备检测展示：根据桥梁名称选择对应桥梁，并实时反映桥梁的路况与设备检测状态。通过自定义
+          路况文字和提示颜色，帮助用户快速理解当前桥梁的安全状况。<br />
+          2.设备控制与状态管理：设计并实现了设备检测功能，用户可选择开启或关闭检测设备，并实时显示设备的开关
+          状态，确保设备运行状态的可视化与及时管理。<br />
+          3.报警机制与安全提示：当桥梁出现异常情况时，系统能够自动触发报警提示，包括声音提醒和弹窗提示，确保
+          工作人员能够及时确认并处理桥梁的安全隐患。<br />
+          4.海康监控集成：集成海康监控，实时显示路面情况并控制云台方向，确保工作人员能够随时查看监控画面并调
+          整视角，增强对桥梁状况的掌控力。 <br />
+          项目难点：<br />
+          路况与设备状态实时更新：需要在页面中准确实时地展示桥梁的路况信息和设备状态，同时允许用户根据需要自定义路况文字与颜色，提高系统的灵活性与可操作性。
+          监控视频实时预览：在桥梁出现异常时，确保海康摄像头能够实时预览并显示路况，确保管理人员能够及时查看现场情况，优化响应时间。<br />
+          项目描述：<br />
+          该系统旨在为桥梁出现的安全隐患提供及时的安全提示，确保过往人员能得到有效的预警信息，减少交通安全事
+          故的发生，同时帮助管理人员实时监控桥梁安全状况并及时处理可能的设备故障，提升桥梁安全管理效率。<br />
+          技术栈： HTML， CSS， ECharts， Ant Design， Vue.js，海康摄像头接入
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>大连理工 110 接处警系统</h2>
+        <p>
+          项目职责：<br />
+          1.AI语音转写功能接入：使用AI对对话进行转写并进行角色分离，提升安保人员与学生之间的沟通效率与准确
+          性。<br />
+          2.现场录音与文件上传：实现现场录音功能，录音文件可自定义文件名和类型，上传至后端并能够后续管理，确
+          保每个案件的录音内容能与案件信息关联。<br />
+          3.警单与接警状态管理：实现警单录入时的接警状态控制，防止外部报警电话在现场报警处理时接入，确保处理
+          现场报警案件的优先级，提升安全响应的及时性。<br />
+          4.附件内容上传与管理：处理上传的照片及其他附件文件，确保文件在页面表格中可预览，并能够在后续案件管
+          理中进行关联与查看。<br />
+          5.接入高拍仪设备：根据用户选择上传本地附件，或者是高拍仪附件，高拍仪拍照后上传附件，图片文件可预览。<br />
+          项目难点：<br />
+          多个附件上传与预览：需要解决多个附件(包括照片、录音文件等)的上传、展示与管理，确保文件的预览与查看过程流畅，且不会影响系统性能。
+          录音与案件绑定：将现场录音与案件进行有效绑定，确保录音文件在后续管理过程中可以被正确读取和关联到对应案件。<br />
+          项目描述：<br />
+          该系统是为校园安全提供实时有效的通信手段，确保在学生面临紧急情况时能够迅速联系安保人员，保证校园环
+          境的安全与学生的及时保护。通过结合AI技术和实时数据分析，本系统帮助安保团队实时了解校园内发生的安全
+          事件，快速响应并处理。<br />
+          技术栈：html、css、echarts、Ant Design、科大讯飞实时语音转写、
+          WebSocket、vue
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>武大原子孪生大屏可视化</h2>
+        <p>
+          项目职责：<br />
+          1.项目搭建与页面设计：使用
+          原生JavaScript从零开始搭建整个项目，负责页面布局、交互逻辑及数据呈现，确保系统的高效性与用户友好性。<br />
+          2.实时数据交互：利用
+          WebSocket技术实现与后端的实时数据交互，实时渲染数据并展示在页面中，显著提升了系统的响应速度与用户体验，相比传统的HTTP请求具有更好的实时性。<br />
+          3.3D数据可视化：通过
+          jsmol技术实现分子的3D交互效果，为用户提供更加直观、沉浸式的实验数据展示，增强数据的可视化体验。<br />
+          4.安全部署与数据保护：为确保实验数据的安全性，采用了三种部署方式(Docker、阿里云服务器+宝塔、IIS)，最终使用
+          IIS部署项目，并在同一局域网内实现页面访问，保障数据的保密性和安全性。<br />
+          5.大屏可视化部署：负责采购大屏可视化设备，现场测量屏幕位置并确定大屏放置方案，实施项目部署并确保顺
+          利运行，提升科研数据展示效果。<br />
+          6.技术支持与维护：为项目提供后续技术支持，远程协助其他实验人员，确保系统的稳定运行与高效维护。<br />
+          项目难点：<br />
+          项目全程参与与技术实现：从项目的初步搭建到最终落地，全程参与项目的各项技术实现，特别是在分子3D交互效果的实现上，面临技术挑战和设计难度，但最终成功完成，极大地提升了用户体验。<br />
+          项目描述：<br />
+          该项目主要用于展示 武大科研实验数据，通过
+          原子孪生大屏可视化技术，实现对复杂实验数据的实时监控和3D可视化呈现，帮助科研人员更直观地理解实验结果，提升科研效率和数据分析精度。<br />
+          技术栈：websokect、html、css、js、echarts、IIS、docker
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>黄疸监测小程序</h2>
+        <p>
+          项目职责：<br />
+          1.项目搭建与页面设计：使用
+          uniapp搭建了小程序页面，负责项目初期的页面布局与组件搭建，确保界面整
+          洁、美观且易于操作。<br />
+          2.动态效果与交互优化：通过
+          原生API实现页面动态效果和网页交互，解决小程序组件问题，确保了页面的流
+          畅度和优质的用户体验。<br />
+          3.硬件设备连接与数据交互：负责连接黄疸监测设备(通过小程序蓝牙连接)，获取设备的
+          UUID 数据，实现 小程序与硬件设备的实时数据交互与监测。<br />
+          4.数据处理与显示：使用JavaScript对获取的数据进行截取、拆分与解析，确保实时准确地显示黄疸监测数
+          据，并进行数据校验，保证数据的有效性与准确性。<br />
+          项目难点：<br />
+          解决了硬件设备与小程序的数据交互问题，特别是在通过蓝牙连接黄疸设备并处理数据时，成功将原始数据截取、拆分后准确显示在小程序页面上，确保数据流畅实时呈现。<br />
+          项目描述：<br />
+          该项目旨在帮助医生和家长实时监测新生儿黄疸值，通过精准的实时数据检测，及时发现黄疸问题并采取相应的医疗干预措施，保障新生儿的健康。
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>掐菜吧微信生活小程序</h2>
+        <p>
+          项目职责：<br />
+          1.缴费业务功能开发与流程打通：负责生活类小程序的核心缴费模块开发，实现物业缴费、停车缴费、我的房产、物业公告、缴费记录、分享海报等功能，确保用户从选择缴费项目到完成支付的流程顺畅稳定。<br />
+          2.多维度缴费选择与支付方式联动：实现多种快捷缴费时长选择逻辑，自动计算赠送积分与赠送月份；在支付环节中根据用户账户余额自动判定支付方式，优先选择余额支付并实时展示账户余额，提升支付成功率与用户体验。<br />
+          3.房产绑定流程设计与鉴权控制：用户进入页面时自动判断名下房产状态；若未绑定则引导绑定，支持“手动绑定”与“自动绑定”两种方式；若用户已绑定所有房产则直接跳转至物业缴费页面，提升流程效率。<br />
+          4.生活缴费凭证生成与下载：实现生活缴费凭证的自动生成，可直接保存为图片，便于用户存档或提交报销。<br />
+          5.房产信息展示与缴费入口优化：完成房产信息模块开发，支持用户查看名下房产详情，并可一键跳转至物业缴费页面，实现信息与支付场景的无缝联动。<br />
+          项目难点：<br />
+          多场景缴费状态联动逻辑复杂：包含余额支付与微信支付两种支付通道，并需在余额充足、余额不足、房产绑定状态、赠送周期计算等多种业务条件下保持前端逻辑一致性与正确性。
+          房产绑定方式多样化与鉴权判断：“自动绑定 +
+          手动绑定”双通道需要根据用户房产数据进行组合判断，绑定状态需与缴费页面的展示逻辑实时联动，处理边界状态较多。缴费凭证图片生成与本地保存：需解决多层级
+          DOM
+          绘制、跨域图片加载、生成图片清晰度不足等问题，确保凭证保存高清、布局稳定。<br />
+          项目描述：<br />
+          该项目面向社区用户提供线上生活缴费服务，包括物业费、停车费缴纳、房产信息管理、物业公告查看等功能，为社区数字化管理提供高效便捷的解决方案。
+          通过对缴费流程、房产绑定、凭证生成等核心功能进行优化，为用户提供一站式生活服务体验，同时降低物业线下工作量，提高缴费效率与准确性。<br />
+          技术栈：
+          uni-app、HTML、CSS、Vue2、Canvas、UView、微信支付能力、OSS图片资源处理、API接口联调
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>自我评价</h2>
+        <p>
+          4年开发经验，有独立完成大屏可视化搭建，响应式官网的经验。了解页面UI设计，能设计简单UI页面，使用PS
+          等工具美化图片，设计图标。有独立搭建WordPress海外建站的全部流程经验。会部署前端静态页面，了解多种
+          项目部署工具。用Java搭建过后台系统，接触过Tomcat，MySQL工具。会接入监控视频在页面中实时显示监控
+          视频。会使用AI工具实现对应需求功能。<br />
+          three.js项目浏览地址：<br />
+          https：//my-carproject.vercel.app/<br />
+          https：//my-card-woad.vercel.app/(开启vpn即可 )<br />
+          海外站点可访问的博客站(开启VPN访问)： <br />
+          https：//financechannels.com/<br />
+          https：//guidefinancenow.com/<br />
+          本人乐观开朗，积极好学，健谈，有自信，具有设计的创新思想;对待工作认真负责，细心，能够吃苦耐劳，敢于挑战，并且能够很快融于集体。思想上积极要求上进，乐于助人，能吃苦耐劳，为人诚恳老实，性格开朗，善于与人交际，工作上有较强的组织管理和动手能力，集体观念强，具有团队协作精神，创新意识。
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
